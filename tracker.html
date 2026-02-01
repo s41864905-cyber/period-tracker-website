@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Period Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #fafcff;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f3d1ff, #cfe9ff);
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            color: #5a189a;
+        }
+
+        .header p {
+            font-size: 17px;
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .steps {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .step-box {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 18px;
+            width: 260px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .step-box span {
+            font-size: 32px;
+        }
+
+        .step-box h3 {
+            color: #6a0dad;
+        }
+
+        .tracker-area {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tracker-container {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            width: 400px;
+        }
+
+        .tracker-container h2 {
+            text-align: center;
+            color: #1a4fa3;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(to right, #7b2cbf, #5a189a);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background: #f3ecff;
+            padding: 30px;
+            border-radius: 22px;
+            width: 360px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background-color: #e8dcff;
+            color: #4b0082;
+            font-weight: bold;
+            text-align: center;
+            white-space: pre-line;
+            display: none;
+        }
+
+        .nav-links {
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            color: #5a189a;
+        }
+
+        footer {
+            background-color: #fde2e4;
+            text-align: center;
+            padding: 22px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .tracker-container,
+            .info-box {
+                width: 100%;
+            }
+        }
+
+        /* ARROWS */
+        .prev-arrow, .next-arrow {
+            position: fixed; /* stays visible in top corners */
+            top: 20px;
+            font-size: 28px;
+            text-decoration: none;
+            color: #3a0ca3;
+            transition: color 0.3s;
+            z-index: 1000;
+        }
+
+        .prev-arrow:hover, .next-arrow:hover {
+            color: #5a189a;
+        }
+
+        .prev-arrow { left: 25px; }
+        .next-arrow { right: 25px; }
+
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Period Tracker 🩸</h1>
+    <p>
+        This simple tracker helps you note important period dates.
+        You don’t need to know your exact cycle length — just start with what you remember.
+    </p>
+</div>
+
+<div class="page">
+
+    <div class="steps">
+        <div class="step-box">
+            <span>🌱</span>
+            <h3>Start Here</h3>
+            <p>Add your recent period dates.</p>
+        </div>
+        <div class="step-box">
+            <span>✍️</span>
+            <h3>Add More Dates</h3>
+            <p>The more dates you add, the better the estimate.</p>
+        </div>
+        <div class="step-box">
+            <span>💗</span>
+            <h3>Gentle Estimate</h3>
+            <p>This is guidance, not a diagnosis.</p>
+        </div>
+    </div>
+
+    <div class="tracker-area">
+
+        <div class="tracker-container">
+            <h2>Track Your Period</h2>
+
+            <label>🗓️ Most Recent Period Start Date</label>
+            <input type="date" id="d1">
+
+            <label>🗓️ Period Before That</label>
+            <input type="date" id="d2">
+
+            <label>🗓️ Period Before That</label>
+            <input type="date" id="d3">
+
+            <label>🔄 Cycle Length (if you know it)</label>
+            <input type="number" id="cycleManual" placeholder="Example: 28 days">
+
+            <button onclick="calculate()">Check Expected Next Period</button>
+
+            <div class="result" id="resultBox"></div>
+        </div>
+
+        <div class="info-box">
+            <h3>💡 Gentle Reminder</h3>
+            <p>Cycles can vary because of stress, travel, health, or lifestyle changes.</p>
+            <p>This tracker gives an estimate to help you understand your body better.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="nav-links">
+    <a href="index.html">Home</a> |
+    <a href="care-tips.html">Care Tips & Late Period Info</a> |
+    <a href="recipes.html">Healthy Recipes</a>
+</div>
+
+<footer>
+    Educational purpose only • Not a medical diagnosis
+</footer>
+
+<script>
+function calculate() {
+    const d1 = document.getElementById("d1").value;
+    const d2 = document.getElementById("d2").value;
+    const d3 = document.getElementById("d3").value;
+    const manual = document.getElementById("cycleManual").value;
+    const result = document.getElementById("resultBox");
+
+    if (!d1) {
+        result.style.display = "block";
+        result.innerText = "Please add your most recent period date 🌸";
+        return;
+    }
+
+    let cycles = [];
+
+    if (d1 && d2) {
+        cycles.push(Math.abs((new Date(d1) - new Date(d2)) / (1000*60*60*24)));
+    }
+    if (d2 && d3) {
+        cycles.push(Math.abs((new Date(d2) - new Date(d3)) / (1000*60*60*24)));
+    }
+
+    let cycleLength;
+
+    if (manual) {
+        cycleLength = parseInt(manual);
+    } else if (cycles.length > 0) {
+        cycleLength = Math.round(cycles.reduce((a,b)=>a+b,0) / cycles.length);
+    } else {
+        result.style.display = "block";
+        result.innerText = "Add at least two dates to understand your cycle 💙";
+        return;
+    }
+
+    const next = new Date(d1);
+    next.setDate(next.getDate() + cycleLength);
+
+    result.style.display = "block";
+    result.innerText =
+        "Estimated cycle length: " + cycleLength + " days\n" +
+        "Expected next period: " + next.toDateString();
+}
+</script>
+
+<!-- ARROWS -->
+<a href="index.html" class="prev-arrow" title="Go to Home">⬅️</a>
+<a href="care-tips.html" class="next-arrow" title="Go to Care Tips & Late Period Info">➡️</a>
+
+</body>
+</html>
